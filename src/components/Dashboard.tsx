@@ -1,4 +1,4 @@
-import { useState } from "react";
+
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -8,16 +8,13 @@ import {
   Brain, 
   Clock, 
   TrendingUp, 
-  Calendar, 
   Activity,
   Bell,
   Star,
-  ArrowRight,
-  MessageCircle,
-  Stethoscope
+  ArrowRight
 } from "lucide-react";
 import brainHero from "@/assets/brain-hero.jpg";
-import { ChatbotModal } from "./ChatbotModal";
+import { EmbeddedChatbot } from "./EmbeddedChatbot";
 
 interface DashboardProps {
   onStartAssessment: () => void;
@@ -25,7 +22,6 @@ interface DashboardProps {
 }
 
 export function Dashboard({ onStartAssessment, onViewProgress }: DashboardProps) {
-  const [isChatbotOpen, setIsChatbotOpen] = useState(false);
   const today = new Date().toLocaleDateString('en-US', { 
     weekday: 'long', 
     year: 'numeric', 
@@ -86,8 +82,13 @@ export function Dashboard({ onStartAssessment, onViewProgress }: DashboardProps)
               ))}
             </div>
 
-            {/* Main Actions */}
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
+            {/* Embedded Chatbot - Full Width */}
+            <div className="mb-8">
+              <EmbeddedChatbot />
+            </div>
+
+            {/* Main Actions - Two Cards Side by Side */}
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
               {/* Assessment Card */}
               <Card className="bg-gradient-to-br from-primary/10 to-primary-glow/10 border-primary/20">
                 <CardHeader>
@@ -158,42 +159,6 @@ export function Dashboard({ onStartAssessment, onViewProgress }: DashboardProps)
                   </div>
                 </CardContent>
               </Card>
-
-              {/* Health Assistant Card */}
-              <Card className="bg-gradient-to-br from-primary/5 to-muted/5 border-primary/10">
-                <CardHeader>
-                  <div className="flex items-center gap-3">
-                    <div className="p-2 rounded-lg bg-primary/10">
-                      <MessageCircle className="w-6 h-6 text-primary" />
-                    </div>
-                    <div>
-                      <CardTitle className="text-xl">Health Assistant</CardTitle>
-                      <CardDescription>
-                        Ask questions about cognitive health
-                      </CardDescription>
-                    </div>
-                  </div>
-                </CardHeader>
-                <CardContent>
-                  <div className="space-y-4">
-                    <div className="flex items-center justify-between">
-                      <span className="text-sm text-muted-foreground">Available 24/7</span>
-                      <div className="flex items-center gap-1">
-                        <Stethoscope className="w-4 h-4 text-primary" />
-                        <span className="font-semibold text-xs">HIPAA Safe</span>
-                      </div>
-                    </div>
-                    <Button 
-                      variant="outline" 
-                      onClick={() => setIsChatbotOpen(true)}
-                      className="w-full border-primary/30 text-primary hover:bg-primary/10"
-                    >
-                      Start Conversation
-                      <MessageCircle className="w-4 h-4 ml-2" />
-                    </Button>
-                  </div>
-                </CardContent>
-              </Card>
             </div>
 
             {/* Recent Activity */}
@@ -228,11 +193,7 @@ export function Dashboard({ onStartAssessment, onViewProgress }: DashboardProps)
         </div>
       </div>
 
-      {/* Chatbot Modal */}
-      <ChatbotModal 
-        isOpen={isChatbotOpen} 
-        onClose={() => setIsChatbotOpen(false)} 
-      />
+
     </div>
   );
 }
